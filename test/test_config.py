@@ -32,6 +32,12 @@ class TestZadani(unittest.TestCase):
             lambda z: z["pravidla"].append({"typ": "neznamy"}),
             lambda z: z["pravidla"].append({"typ": "nedostupnost", "lekari": ["Nikdo"]}),
             lambda z: z["pravidla"].append({"typ": "jedna_denne", "lekar": ["Adam"]}),
+            lambda z: z["pravidla"].append({"typ": ["jedna_denne"]}),
+            lambda z: z["pravidla"].append({"typ": "nedostupnost", "lekari": [["Adam"]]}),
+            lambda z: z["pravidla"].append(
+                {"typ": "nedostupnost", "lekari": ["Adam"], "smena": ["den"]}),
+            lambda z: z.update(zacatek="20270104"),
+            lambda z: z.update(pocet_dni=5000),
             lambda z: z["pravidla"].append({"typ": "pocet", "obdobi": "tyden", "min": 3, "max": 1}),
             lambda z: z["pravidla"].append(
                 {"typ": "nedostupnost", "lekari": ["Adam"], "kdy": {"dny": ["pondeli"]}}),

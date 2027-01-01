@@ -37,13 +37,14 @@ def cele_cislo(hodnota, nejmene):
 
 
 def seznam_z(hodnota, povolene):
-    return isinstance(hodnota, list) and hodnota and all(x in povolene for x in hodnota)
+    # list(): hledání seznamu ve slovníku by skončilo výjimkou místo False.
+    return isinstance(hodnota, list) and hodnota and all(x in list(povolene) for x in hodnota)
 
 
 def je_datum(text):
     try:
-        date.fromisoformat(text)
-        return True
+        # Novější Python bere i jiné tvary, třeba 20270104. Ty by pak nikde neseděly.
+        return date.fromisoformat(text).isoformat() == text
     except (TypeError, ValueError):
         return False
 
@@ -63,7 +64,7 @@ def zkontroluj_kdy(kdy, kde):
 
 def zkontroluj_pravidlo(pravidlo, cislo, zadani):
     kde = f"Pravidlo č. {cislo}"
-    over(isinstance(pravidlo, dict) and pravidlo.get("typ") in PRAVIDLA,
+    over(isinstance(pravidlo, dict) and pravidlo.get("typ") in list(PRAVIDLA),
          f"{kde}: neznámý typ. Povolené typy: {', '.join(PRAVIDLA)}.")
     povinne, nepovinne = PRAVIDLA[pravidlo["typ"]]
     polozky = set(pravidlo) - {"typ", "popis"}
@@ -77,7 +78,7 @@ def zkontroluj_pravidlo(pravidlo, cislo, zadani):
         over(klic not in pravidlo or seznam_z(pravidlo[klic], zadani["lekari"]),
              f"{kde}: '{klic}' musí být seznam lékařů ze zadání.")
     for klic in ("smena", "po", "zakaz"):
-        over(klic not in pravidlo or pravidlo[klic] in zadani["smeny"],
+        over(klic not in pravidlo or pravidlo[klic] in list(zadani["smeny"]),
              f"{kde}: '{klic}' musí být jedna ze směn {', '.join(zadani['smeny'])}.")
     for klic, nejmene in (("min", 0), ("pocet", 0),
                           ("max", 1 if pravidlo["typ"] == "max_dni_v_rade" else 0)):
@@ -105,6 +106,8 @@ def zkontroluj_zadani(zadani):
     over(isinstance(zadani["smeny"], dict) and zadani["smeny"]
          and all(cele_cislo(p, 0) for p in zadani["smeny"].values()),
          "'smeny' musí být objekt směna: počet lékařů, např. {\"den\": 1, \"noc\": 1}.")
+    over(zadani["pocet_dni"] * len(zadani["smeny"]) <= 800,
+         "Období je moc dlouhé, program zvládne nejvýš 800 směn.")
     over(isinstance(zadani["lekari"], dict) and zadani["lekari"]
          and all(isinstance(k, list) for k in zadani["lekari"].values()),
          "'lekari' musí být objekt jméno: [kvalifikace].")

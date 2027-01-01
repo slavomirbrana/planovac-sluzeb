@@ -118,7 +118,7 @@ Jeden soubor ve složce `config` je jedno zadání v kódování UTF-8.
 |---|---|
 | `nazev` | libovolný text |
 | `zacatek` | první den, `RRRR-MM-DD` |
-| `pocet_dni` | délka období, nejméně 1 |
+| `pocet_dni` | délka období, nejméně 1, celkem nejvýš 800 směn |
 | `smeny` | směny v pořadí během dne a běžný počet lékařů, např. `{"den": 2, "noc": 1}` |
 | `lekari` | jméno a seznam kvalifikací, může být prázdný |
 | `pravidla` | seznam pravidel |

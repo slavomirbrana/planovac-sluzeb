@@ -76,14 +76,20 @@ class Program:
             print("Nejdřív nech výpočet doběhnout nebo ho zastav (s).")
             return
         zadani = self.zadani()
-        if existuje_rozpis(zadani, 2):
+        # Výsledek posledního výpočtu platí, jen když se od té doby zadání nezměnilo.
+        nalezeno = self.vypocet and self.vypocet.nalezeno and self.vypocet.zadani == zadani
+        existuje = True if nalezeno else existuje_rozpis(zadani, 2)
+        if existuje:
             print("Rozpis existuje, není co uvolňovat.")
             return
+        if existuje is None:
+            print("Za 2 sekundy se nepodařilo zjistit, jestli rozpis existuje.")
+            print("Nejdřív nech doběhnout celý výpočet (1). Rady níž ber jen jako možnosti.")
         for problem in problemy_dni(zadani):
             print("PROBLÉM:", problem)
         print("Zkouším postupně vynechat každé pravidlo...")
         pomuze, nevim = co_uvolnit(zadani)
-        print("Rozpis by existoval, kdyby neplatilo jedno z pravidel:" if pomuze
+        print("Rozpis určitě existuje, když se vynechá jedno z pravidel:" if pomuze
               else "Vynechání jednoho pravidla prokazatelně nepomůže u žádného.")
         for popis in pomuze:
             print("  -", popis)
