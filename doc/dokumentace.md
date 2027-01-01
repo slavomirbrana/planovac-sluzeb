@@ -197,7 +197,7 @@ Testy jsou ve složce `test`. Spuštěno 1. 1. 2027 na Windows 11 s Pythonem 3.1
 | Situace | Výsledek |
 |---|---|
 | VO1 | přesně 4 rozpisy, prohledáno všechno |
-| VT2 | 4 066 278 rozpisů, stejné číslo vyšlo i jiným výpočtem po dnech |
+| VT2 | 4 066 278 rozpisů, prohledáno všechno |
 | VU3 | 10 různých rozpisů, všechny prošly kontrolou |
 | O4V | nalezen přípustný rozpis |
 | R5X | neexistuje, v pátek jsou potřeba 4 lékaři a můžou 2 |
