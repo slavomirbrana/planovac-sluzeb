@@ -1,0 +1,32 @@
+{
+  "nazev": "O4V - Čtyři týdny se změnami",
+  "zacatek": "2027-01-04",
+  "pocet_dni": 28,
+  "smeny": {"den": 3, "noc": 2},
+  "lekari": {
+    "Adam": [],
+    "Barbora": [],
+    "Cyril": [],
+    "David": [],
+    "Eva": [],
+    "Filip": [],
+    "Gabriela": [],
+    "Hana": [],
+    "Ivan": [],
+    "Jana": []
+  },
+  "pravidla": [
+    {"typ": "jedna_denne", "popis": "Nejvýš jedna služba denně"},
+    {"typ": "obsazeni", "smena": "den", "pocet": 2, "kdy": {"dny": ["so", "ne"]}, "popis": "O víkendu stačí na denní 2"},
+    {"typ": "nedostupnost", "lekari": ["Adam"], "kdy": {"tydny": [2]}, "popis": "Adam má 2. týden dovolenou"},
+    {"typ": "nedostupnost", "lekari": ["Barbora"], "kdy": {"dny": ["po"], "krome": ["2027-01-25"]}, "popis": "Barbora nemůže v pondělí kromě posledního v měsíci"},
+    {"typ": "nedostupnost", "lekari": ["Cyril"], "smena": "noc", "kdy": {"tydny": [1, 2]}, "popis": "Cyril první 2 týdny jen denní"},
+    {"typ": "pocet", "lekari": ["David"], "obdobi": "celkem", "max": 8, "popis": "David nejvýš 8 služeb"},
+    {"typ": "nesmi_spolu", "lekari": ["Eva", "Filip"], "kdy": {"dny": ["po", "ut", "st", "ct", "pa"]}, "popis": "Eva a Filip spolu jen o víkendu"},
+    {"typ": "max_dni_v_rade", "lekari": ["Gabriela"], "max": 3, "popis": "Gabriela nejvýš 3 dny za sebou"},
+    {"typ": "pocet", "lekari": ["Hana"], "obdobi": "tyden", "smena": "den", "min": 1, "popis": "Hana aspoň 1 denní týdně"},
+    {"typ": "preference", "lekari": ["Ivan"], "smena": "noc", "popis": "Ivan radši noční"},
+    {"typ": "preference", "lekari": ["Jana"], "smena": "den", "popis": "Jana radši denní"}
+  ],
+  "vypocet": {"rezim": "LIMIT", "limit": 1}
+}

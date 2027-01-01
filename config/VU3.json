@@ -1,0 +1,27 @@
+{
+  "nazev": "VU3 - Kvalifikace a vztahy",
+  "zacatek": "2027-01-04",
+  "pocet_dni": 7,
+  "smeny": {"den": 2, "noc": 2},
+  "lekari": {
+    "Adam": ["chirurgie"],
+    "Barbora": ["chirurgie"],
+    "Cyril": ["chirurgie"],
+    "David": [],
+    "Eva": [],
+    "Filip": [],
+    "Gabriela": ["chirurgie", "intenzivní medicína"],
+    "Hana": ["anesteziologie"]
+  },
+  "pravidla": [
+    {"typ": "jedna_denne", "popis": "Nejvýš jedna služba denně"},
+    {"typ": "kvalifikace", "kvalifikace": "chirurgie", "min": 1, "popis": "Na každé službě aspoň jeden chirurg"},
+    {"typ": "jen_s", "lekari": ["David"], "s": ["Adam", "Gabriela"], "popis": "David jen s Adamem nebo Gabrielou"},
+    {"typ": "nesmi_spolu", "lekari": ["Barbora", "Cyril"], "popis": "Barbora a Cyril ne spolu"},
+    {"typ": "nedostupnost", "lekari": ["Eva"], "kdy": {"dny": ["ut", "ct"]}, "popis": "Eva nemůže v úterý a ve čtvrtek"},
+    {"typ": "nedostupnost", "lekari": ["Filip"], "kdy": {"dny": ["so", "ne"]}, "popis": "Filip jen ve všední dny"},
+    {"typ": "po_sobe", "lekari": ["Gabriela"], "po": "noc", "zakaz": "noc", "popis": "Gabriela ne dvě noční po sobě"},
+    {"typ": "nedostupnost", "lekari": ["Hana"], "smena": "noc", "popis": "Hana jen denní"}
+  ],
+  "vypocet": {"rezim": "LIMIT", "limit": 10}
+}

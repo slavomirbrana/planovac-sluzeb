@@ -1,0 +1,14 @@
+{
+  "nazev": "VO1 - Jednoduché plánování",
+  "zacatek": "2027-01-04",
+  "pocet_dni": 2,
+  "smeny": {"den": 1, "noc": 1},
+  "lekari": {
+    "Adam": [],
+    "Barbora": []
+  },
+  "pravidla": [
+    {"typ": "jedna_denne", "popis": "Nejvýš jedna služba denně"}
+  ],
+  "vypocet": {"rezim": "VSE", "procesy": 2}
+}

@@ -1,0 +1,20 @@
+{
+  "nazev": "R5X - Nedostatek personálu",
+  "zacatek": "2027-01-04",
+  "pocet_dni": 7,
+  "smeny": {"den": 2, "noc": 2},
+  "lekari": {
+    "Adam": [],
+    "Barbora": [],
+    "Cyril": [],
+    "David": [],
+    "Eva": [],
+    "Filip": []
+  },
+  "pravidla": [
+    {"typ": "jedna_denne", "popis": "Nejvýš jedna služba denně"},
+    {"typ": "nedostupnost", "lekari": ["Adam", "Barbora", "Cyril"], "kdy": {"dny": ["pa"]}, "popis": "Páteční konference"},
+    {"typ": "nedostupnost", "lekari": ["David"], "kdy": {"dny": ["pa"]}, "popis": "David má v pátek dovolenou"}
+  ],
+  "vypocet": {"rezim": "VSE"}
+}

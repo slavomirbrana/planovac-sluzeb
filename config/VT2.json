@@ -1,0 +1,23 @@
+{
+  "nazev": "VT2 - Individuální dostupnost",
+  "zacatek": "2027-01-04",
+  "pocet_dni": 7,
+  "smeny": {"den": 1, "noc": 1},
+  "lekari": {
+    "Adam": [],
+    "Barbora": [],
+    "Cyril": [],
+    "David": [],
+    "Eva": []
+  },
+  "pravidla": [
+    {"typ": "jedna_denne", "popis": "Nejvýš jedna služba denně"},
+    {"typ": "po_sobe", "po": "noc", "zakaz": "den", "popis": "Po noční ne na denní"},
+    {"typ": "nedostupnost", "lekari": ["Adam"], "kdy": {"dny": ["po", "st"]}, "popis": "Adam nemůže v pondělí a ve středu"},
+    {"typ": "nedostupnost", "lekari": ["Barbora"], "kdy": {"dny": ["so", "ne"]}, "popis": "Barbora nepracuje o víkendech"},
+    {"typ": "nedostupnost", "lekari": ["Cyril"], "smena": "den", "popis": "Cyril jen v noci"},
+    {"typ": "pocet", "lekari": ["David"], "obdobi": "tyden", "min": 2, "popis": "David aspoň 2 služby týdně"},
+    {"typ": "pocet", "lekari": ["Eva"], "obdobi": "tyden", "max": 3, "popis": "Eva nejvýš 3 služby týdně"}
+  ],
+  "vypocet": {"rezim": "VSE"}
+}
