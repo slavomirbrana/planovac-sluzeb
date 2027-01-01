@@ -2,14 +2,13 @@
 
 | | |
 |---|---|
-| Autor | DOPLNIT jméno a příjmení |
-| Třída | DOPLNIT |
-| Kontakt | DOPLNIT školní e-mail |
-| Škola | DOPLNIT název školy |
+| Autor | Slavomír Brana |
+| Třída | C4b |
+| Kontakt | brana@spsejecna.cz |
+| Škola | SPŠE Ječná |
 | Datum | 1. 1. 2027 |
 | Typ práce | Školní projekt |
 
-**Autorství:** Projekt vznikl s pomocí AI (Claude), která podle zadání napsala kód, testy i dokumentaci. Za odevzdaný projekt odpovídá autor uvedený v tabulce. Projekt neobsahuje kód převzatý z jiných projektů, proto nemá složku `lib`.
 
 ## 1. Požadavky
 
