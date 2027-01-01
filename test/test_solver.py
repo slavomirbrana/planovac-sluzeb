@@ -1,5 +1,7 @@
 """Testy hledání v jednom procesu."""
+import multiprocessing
 import unittest
+from functools import partial
 from itertools import combinations, product
 
 from test_config import ukazka
@@ -21,7 +23,13 @@ def hruba_sila(zadani):
     """Zkusí úplně všechna obsazení bez ohledu na pravidla a nechá jen správná."""
     vsechna = product(*(combinations(zadani["lekari"], potreba(zadani, s))
                         for s in vytvor_smeny(zadani)))
-    return [r for r in vsechna if not chyby_rozpisu(zadani, r)]
+    with multiprocessing.Pool() as pool:  # jen kvůli rychlosti testu
+        vysledky = pool.imap(partial(spravny, zadani), vsechna, chunksize=2000)
+        return [r for r in vysledky if r]
+
+
+def spravny(zadani, rozpis):
+    return None if chyby_rozpisu(zadani, rozpis) else rozpis
 
 
 class TestHledani(unittest.TestCase):
@@ -66,7 +74,7 @@ class TestRada(unittest.TestCase):
     def test_r5x_ukaze_na_patek(self):
         problemy = problemy_dni(ukazka("R5X"))
         self.assertEqual(len(problemy), 1)
-        self.assertIn("pa 2027-01-08", problemy[0])
+        self.assertIn("pátek 2027-01-08", problemy[0])
 
     def test_r5x_pomuze_zrusit_konferenci(self):
         pomuze, nevim = co_uvolnit(ukazka("R5X"))

@@ -12,7 +12,7 @@ def problemy_dni(zadani):
     problemy = []
     for den in range(zadani["pocet_dni"]):
         dnesni = [s for s in smeny if s["den"] == den]
-        kde = f"{dnesni[0]['zkratka']} {dnesni[0]['datum']}"
+        kde = f"{dnesni[0]['slovy']} {dnesni[0]['datum']}"
         moznosti = [kandidati(zadani, s) for s in dnesni]
         prazdne = [s for s, m in zip(dnesni, moznosti) if not m]
         for s in prazdne:
@@ -25,9 +25,11 @@ def problemy_dni(zadani):
             continue
         jednou = {l for p in pravidla_typu(zadani, "jedna_denne")
                   for l in p.get("lekari", zadani["lekari"])}
-        if not any(nikdo_dvakrat(skupiny, jednou) for skupiny in product(*moznosti)):
-            lide = {l for s in dnesni for l in dostupni(zadani, s)}
-            problemy.append(f"{kde}: za celý den je potřeba {sum(potreba(zadani, s) for s in dnesni)}"
+        lide = {l for s in dnesni for l in dostupni(zadani, s)}
+        celkem = sum(potreba(zadani, s) for s in dnesni)
+        malo_lidi = lide <= jednou and len(lide) < celkem  # jasné i bez zkoušení
+        if malo_lidi or not any(nikdo_dvakrat(s, jednou) for s in product(*moznosti)):
+            problemy.append(f"{kde}: za celý den je potřeba {celkem}"
                             f" lékařů, můžou {len(lide)} ({', '.join(sorted(lide))})"
                             " a nejde je rozdělit tak, aby nikdo nesloužil dvakrát.")
     return problemy

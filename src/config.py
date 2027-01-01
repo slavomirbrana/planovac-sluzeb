@@ -4,6 +4,7 @@ import os
 from datetime import date
 
 ZKRATKY_DNU = ["po", "ut", "st", "ct", "pa", "so", "ne"]
+DNY_SLOVY = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"]
 REZIMY = ["VSE", "LIMIT", "TIMEOUT"]
 
 # Typ pravidla -> (povinné položky, nepovinné položky)

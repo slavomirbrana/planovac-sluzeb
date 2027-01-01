@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 from itertools import combinations
 
-from config import ZKRATKY_DNU
+from config import DNY_SLOVY, ZKRATKY_DNU
 
 
 def vytvor_smeny(zadani):
@@ -13,7 +13,8 @@ def vytvor_smeny(zadani):
         datum = zacatek + timedelta(days=den)
         for nazev in zadani["smeny"]:
             smeny.append({"den": den, "datum": datum.isoformat(), "nazev": nazev,
-                          "zkratka": ZKRATKY_DNU[datum.weekday()], "tyden": den // 7 + 1})
+                          "zkratka": ZKRATKY_DNU[datum.weekday()],
+                          "slovy": DNY_SLOVY[datum.weekday()], "tyden": den // 7 + 1})
     return smeny
 
 
