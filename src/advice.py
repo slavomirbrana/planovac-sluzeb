@@ -35,6 +35,17 @@ def problemy_dni(zadani):
     return problemy
 
 
+def zadani_po_nemoci(zadani, rozpis, lekar, den):
+    """Nové zadání: směny před dnem 'den' zůstanou, lékař od toho dne chybí."""
+    smeny = vytvor_smeny(zadani)
+    pevne = [skupina for smena, skupina in zip(smeny, rozpis) if smena["den"] < den - 1]
+    datumy = sorted({s["datum"] for s in smeny if s["den"] >= den - 1})
+    nemoc = {"typ": "nedostupnost", "lekari": [lekar], "kdy": {"datumy": datumy},
+             "popis": f"{lekar} je od {datumy[0]} nemocný"}
+    return dict(zadani, pevne=pevne, pravidla=zadani["pravidla"] + [nemoc],
+                vypocet=dict(zadani["vypocet"], rezim="LIMIT", limit=1))
+
+
 def nikdo_dvakrat(skupiny, jednou):
     slouzi = [l for skupina in skupiny for l in skupina if l in jednou]
     return len(slouzi) == len(set(slouzi))

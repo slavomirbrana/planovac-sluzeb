@@ -22,7 +22,7 @@ Uživatel potřebuje z vět typu „Adam nemůže v pondělí“ dostat přípus
 | Výpočet začne až na pokyn a jde ovládat | menu v `main.py` |
 | Stav, pauza, pokračování, restart, konec | volby 2, 3, 4, 5, 0 |
 | Záznam činnosti i po pádu počítače | `prubeh.log`, volba h |
-| Něco navíc | vysvětlení neřešitelného zadání, volba 7 |
+| Něco navíc | přeplánování po nemoci lékaře (volba p), vysvětlení neřešitelného zadání (volba 7) |
 
 ## 2. Architektura
 
@@ -62,6 +62,12 @@ V režimu `LIMIT` se napřed zkouší lékaři, kteří zatím sloužili nejmí�
 ### Jak se dělí práce
 
 Hlavní program vytvoří krátké začátky rozpisů, například všechna obsazení prvního dne. Každý začátek je jeden úkol. Každý rozpis má jen jeden začátek, takže se nic nepočítá dvakrát a nic se nevynechá. Úkolů je zhruba 20krát víc než procesů. Kdo skončí dřív, vezme si další.
+
+### Přeplánování po nemoci
+
+Volba `p` se zeptá, který rozpis platí, kdo onemocněl a od kolikátého dne. Směny před tímto dnem zůstanou, jak jsou. Ke kopii zadání se přidá pravidlo, že lékař od daného dne do konce období nemůže, a hledání pokračuje od rozdělaného rozpisu. Najde se jeden nový rozpis, který splňuje všechna pravidla za celé období.
+
+Soubor se zadáním se nemění. Volby 1 a 5 proto znovu počítají původní zadání bez nemoci.
 
 ### Komunikace a synchronizace
 
@@ -192,7 +198,7 @@ Databáze, síť ani externí služby se nepoužívají.
 
 ## 8. Testování
 
-Testy jsou ve složce `test`. Spuštěno 1. 1. 2027 na Windows 11 s Pythonem 3.13, 21 testů, všechny prošly.
+Testy jsou ve složce `test`. Spuštěno 1. 1. 2027 na Windows 11 s Pythonem 3.13, 24 testů, všechny prošly.
 
 | Situace | Výsledek |
 |---|---|
@@ -207,6 +213,7 @@ Jak je ověřená správnost a úplnost:
 - Každý uložený rozpis zkontroluje ještě `check.py`, který nepoužívá kód z `solver.py`. S hledáním sdílí jen vyhodnocení jednotlivé směny z `rules.py`.
 - Na zkrácených zadáních se výsledek porovnává s hrubou silou, tedy s vyzkoušením úplně všech obsazení.
 - Více procesů dává stejné rozpisy jako jeden.
+- Po přeplánování musí odsloužené směny zůstat stejné a nemocný lékař ve zbytku chybět.
 - Testuje se pauza, pokračování, timeout, limit, pád pracovníka a to, že po konci nezůstanou běžet procesy.
 
 VT2 trvalo na 12 procesech 3,7 s, samotné hledání v jednom procesu 11 s.
@@ -220,6 +227,7 @@ Program používá jen standardní knihovnu Pythonu (licence PSF), nic dalšího
 | Verze | Datum | Změny |
 |---|---|---|
 | 1.0 | 1. 1. 2027 | první verze |
+| 1.1 | 1. 1. 2027 | přeplánování po nemoci lékaře |
 
 - Kód je psaný pro Python 3.8 a novější, ale vyzkoušený byl jen na 3.13.
 - Po pádu se výpočet nedá dokončit od místa, kde skončil. Musí se spustit znovu.

@@ -4,7 +4,7 @@ import multiprocessing
 import os
 import sys
 
-from advice import co_uvolnit, existuje_rozpis, problemy_dni
+from advice import co_uvolnit, existuje_rozpis, problemy_dni, zadani_po_nemoci
 from config import REZIMY, ChybaZadani, nacti, varovani, zkontroluj_zadani
 from manager import Vypocet
 from output import KOREN, historie, tabulka
@@ -13,7 +13,8 @@ MENU = """
  1 Start          4 Pokračovat (RESUME)   7 Proč to nejde / co uvolnit
  2 Stav           5 Restart               8 Změnit režim a počet procesů
  3 Pauza          6 Ukázat rozpis         9 Vybrat jiné zadání
- h Historie       s Zastavit výpočet      0 Konec programu"""
+ h Historie       s Zastavit výpočet      p Přeplánovat po nemoci
+ 0 Konec programu"""
 
 
 class Program:
@@ -38,6 +39,9 @@ class Program:
         zadani = self.zadani()
         for zprava in varovani(zadani):
             print("UPOZORNĚNÍ:", zprava)
+        self.spust(zadani)
+
+    def spust(self, zadani):
         self.vypocet = Vypocet(zadani)
         self.vypocet.start()
         print("Výpočet běží. Stav ukáže 2.")
@@ -70,6 +74,22 @@ class Program:
             return
         cislo = cislo_od_uzivatele(f"Číslo rozpisu (1-{pocet}): ", pocet)
         print(tabulka(self.vypocet.zadani, self.vypocet.rozpisy[cislo - 1]))
+
+    def preplanuj(self):
+        """Lékař onemocněl: odsloužené dny nechá a dopočítá jen zbytek."""
+        if self.bezi() or not self.vypocet or not self.vypocet.rozpisy:
+            print("Nejdřív najdi rozpis (1) a počkej, až výpočet skončí.")
+            return
+        zadani, rozpisy = self.vypocet.zadani, self.vypocet.rozpisy
+        rozpis = rozpisy[cislo_od_uzivatele(f"Který rozpis platí (1-{len(rozpisy)}): ",
+                                            len(rozpisy)) - 1]
+        lekar = input(f"Kdo onemocněl ({', '.join(zadani['lekari'])}): ").strip()
+        if lekar not in zadani["lekari"]:
+            raise ChybaZadani(f"Lékař '{lekar}' v zadání není.")
+        dni = zadani["pocet_dni"]
+        den = cislo_od_uzivatele(f"Od kolikátého dne chybí (1-{dni}): ", dni)
+        self.spust(zadani_po_nemoci(zadani, rozpis, lekar, den))
+        print("Nový rozpis ukáže 6.")
 
     def porad(self):
         if self.bezi():
@@ -143,7 +163,7 @@ def main():
     akce = {"1": program.start, "2": program.stav, "3": program.pauza, "4": program.pokracuj,
             "5": program.restart, "6": program.ukaz_rozpis, "7": program.porad,
             "8": program.zmen_rezim, "9": program.vyber_zadani,
-            "h": program.historie, "s": program.zastav}
+            "h": program.historie, "s": program.zastav, "p": program.preplanuj}
     print("PLÁNOVAČ SLUŽEB LÉKAŘŮ\nVyber zadání:")
     try:
         volba = "9"

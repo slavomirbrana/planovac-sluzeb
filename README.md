@@ -32,6 +32,7 @@ py src\main.py
 | 9 | vybere jiné zadání |
 | h | historie výpočtů i těch, které přerušil pád |
 | s | zastaví výpočet, program běží dál |
+| p | lékař onemocněl: odsloužené dny nechá a přeplánuje zbytek |
 | 0 | ukončí program a všechny procesy |
 
 Výsledky jsou ve složce `vysledky`. Soubor `rozpisy.csv` jde otevřít v Excelu, `prubeh.log` je záznam činnosti.

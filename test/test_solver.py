@@ -6,7 +6,7 @@ from itertools import combinations, product
 
 from test_config import ukazka
 
-from advice import co_uvolnit, problemy_dni
+from advice import co_uvolnit, problemy_dni, zadani_po_nemoci
 from check import chyby_rozpisu
 from rules import potreba, vytvor_smeny
 from solver import Hledac, rozdel_praci
@@ -68,6 +68,36 @@ class TestHledani(unittest.TestCase):
                 hledac.pridej(skupina)
             hledac.hledej(len(hledac.smeny), slozene.append)
         self.assertEqual(sorted(slozene), sorted(najdi_vse(zadani)))
+
+
+class TestPreplanovani(unittest.TestCase):
+    def test_vo1_s_pevnym_pondelim_ma_2_rozpisy(self):
+        zadani = ukazka("VO1")
+        zadani["pevne"] = [("Adam",), ("Barbora",)]
+        zacatky = rozdel_praci(zadani, 100)
+        self.assertEqual(len(zacatky), 2)
+        self.assertTrue(all(z[:2] == (("Adam",), ("Barbora",)) for z in zacatky))
+
+    def test_odslouzene_zustane_a_nemocny_chybi(self):
+        puvodni = ukazka("VT2")
+        nalezene = []
+        hledac = Hledac(puvodni, lambda: bool(nalezene))
+        hledac.hledej(len(hledac.smeny), nalezene.append)
+        rozpis = nalezene[0]
+        nove = zadani_po_nemoci(puvodni, rozpis, "Adam", 4)
+        nove_rozpisy = rozdel_praci(nove, 10 ** 6)
+        self.assertTrue(nove_rozpisy)
+        for novy in nove_rozpisy:
+            self.assertEqual(chyby_rozpisu(nove, novy), [])
+            self.assertEqual(novy[:6], rozpis[:6])
+            self.assertFalse(any("Adam" in s for s in novy[6:]))
+
+    def test_nesplnitelne_minimum(self):
+        # David má mít aspoň 2 služby, ale zatím má 0 a je nemocný.
+        zadani = ukazka("VT2")
+        rozpis = [("Adam",), ("Barbora",)] * 7
+        rozpis[0:2] = [("Barbora",), ("Cyril",)]
+        self.assertEqual(rozdel_praci(zadani_po_nemoci(zadani, rozpis, "David", 2), 10), [])
 
 
 class TestRada(unittest.TestCase):

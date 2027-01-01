@@ -108,8 +108,12 @@ def rozdel_praci(zadani, kolik, zastavit=lambda: False):
     Každý rozpis má právě jeden začátek, takže dva pracovníci nikdy
     nepočítají totéž a zároveň se žádný rozpis nevynechá.
     """
-    zacatky = [()]
-    for delka in range(1, len(vytvor_smeny(zadani)) + 1):
+    # Při přeplánování jsou už odsloužené směny pevné a hledá se jen zbytek.
+    pevne = tuple(zadani.get("pevne", ()))
+    if not all(map(Hledac(zadani).pridej, pevne)):
+        return []
+    zacatky = [pevne]
+    for delka in range(len(pevne) + 1, len(vytvor_smeny(zadani)) + 1):
         if len(zacatky) >= kolik:
             break
         dalsi = []
